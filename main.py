@@ -14,6 +14,8 @@ LIMIT = 160  # the entry may not exceed 160 characters
 
 
 def main() -> None:
+    """Write the competition's one-line entry to /output/entry.txt."""
+    # Strip stray whitespace so the cap counts the text as submitted.
     line = LINE.strip()
     assert len(line) <= LIMIT, f"entry is {len(line)} characters, over the {LIMIT} cap"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
